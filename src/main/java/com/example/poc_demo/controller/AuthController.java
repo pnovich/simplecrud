@@ -12,6 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
+@CrossOrigin
 @RestController
 @RequestMapping("/api/public")
 @RequiredArgsConstructor
@@ -62,5 +63,10 @@ public class AuthController {
         }
 
         throw new RuntimeException("Invalid credentials");
+    }
+
+    @GetMapping("/authtest")
+    public String authTest() {
+        return "authTest";
     }
 }
